@@ -11,6 +11,9 @@ const FraudWorkspace = lazy(
 const EnergyWorkspace = lazy(
   () => import("../components/research/EnergyWorkspace"),
 );
+const EvidenceWorkspace = lazy(
+  () => import("../components/research/EvidenceWorkspace"),
+);
 
 export default function ResearchWorkspace() {
   const { slug } = useParams();
@@ -44,6 +47,7 @@ export default function ResearchWorkspace() {
         <Suspense fallback={<p role="status">Loading recorded workspace…</p>}>
           {slug === "mobile-money-fraud" && <FraudWorkspace />}
           {slug === "energy-demand" && <EnergyWorkspace />}
+          {slug === "evidence-desk" && <EvidenceWorkspace />}
         </Suspense>
         <details className="rw-evidence">
           <summary>Release evidence and limitations</summary>

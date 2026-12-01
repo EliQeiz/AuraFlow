@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
 const base = process.env.RESEARCH_BASE_URL || "http://127.0.0.1:5194";
-const cases = ["energy-demand","mobile-money-fraud"];
+const cases = ["energy-demand","mobile-money-fraud","evidence-desk"];
 const caseUrl = (slug) => base + "/work/" + slug;
 const workspaceUrl = (slug) => caseUrl(slug) + "/workspace";
 const browser = await chromium.launch({

@@ -99,6 +99,15 @@ export default function About() {
             release should actually do.
           </p>
           <p>
+            My applied ML work covers fraud ranking, day-ahead electricity
+            forecasting and paper-grounded question answering. The case studies
+            include baseline comparisons, missed targets and interactive
+            walkthroughs of the original results.
+          </p>
+          <Link className="pf-text-link" to="/work?category=research">
+            Explore my research projects <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+          <p>
             AuraFlow is growing deliberately: presenting completed work
             honestly, distinguishing live products from design studies, and
             building the systems needed to support clients beyond a launch day.

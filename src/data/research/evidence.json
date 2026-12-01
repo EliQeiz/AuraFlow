@@ -1,0 +1,52 @@
+{
+  "examplesSha256": "5dc5a902c62563fff1221dd30aa08786f84381af341151ab8f4186a53db13a54",
+  "freezeSha256": "abb85d5e39d4cd64ea40f8ede4ca856309f4490f0ad3be1b18c945c33e46beca",
+  "cutoff": 3.1639914512634277,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "examples": [
+    {
+      "id": "1909.01362",
+      "title": "Trouble on the Horizon: Forecasting the Derailment of Online Conversations as they Develop",
+      "authors": "Chang and Danescu-Niculescu-Mizil (2019)",
+      "question": "What are two datasets model is applied to?",
+      "outcome": "answered",
+      "bestScore": 3.232272148132324,
+      "quotes": [
+        {
+          "source": "S1",
+          "quote": "The first dataset is an expanded version of the annotated Wikipedia conversations dataset from BIBREF9.",
+          "anchor": "1909.01362:7bf0d8601633364937953be86391d5ebc45b91c89a1dff46186f41a7caf0706a",
+          "start": 89,
+          "end": 192,
+          "claim": "One dataset is an expanded version of the annotated Wikipedia conversations dataset."
+        },
+        {
+          "source": "S1",
+          "quote": "We therefore introduce a secondary dataset, constructed from the subreddit ChangeMyView (CMV) that does not use post-hoc annotations.",
+          "anchor": "1909.01362:7bf0d8601633364937953be86391d5ebc45b91c89a1dff46186f41a7caf0706a",
+          "start": 614,
+          "end": 747,
+          "claim": "A secondary dataset is constructed from the subreddit ChangeMyView (CMV)."
+        }
+      ]
+    },
+    {
+      "id": "1909.03582",
+      "title": "Clickbait? Sensational Headline Generation with Auto-tuned Reinforcement Learning",
+      "authors": "Xu, Wu, Madotto and Fung (2019)",
+      "question": "Did they used dataset from another domain for evaluation?",
+      "outcome": "insufficient_evidence",
+      "bestScore": -4.823927879333496,
+      "quotes": []
+    },
+    {
+      "id": "1905.07791",
+      "title": "Predicting Annotation Difficulty to Improve Task Routing and Model Performance for Biomedical Information Extraction",
+      "authors": "Yang, Agarwal, Tar, Wallace and Nenkova (2019)",
+      "question": "How much higher quality is the resulting annotated data?",
+      "outcome": "model_error",
+      "bestScore": 5.061158657073975,
+      "quotes": []
+    }
+  ]
+}

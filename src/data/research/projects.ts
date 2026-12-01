@@ -92,6 +92,40 @@ export const researchProjects = [
     ],
     note: "Final assessment uses hours 356–743. Calibration used hours 324–339 with 148 positives, and policy selection used hours 340–355. The public examples are selected across outcome cells and cannot estimate prevalence.",
   }),
+  recordedProject({
+    slug: "evidence-desk",
+    title: "EvidenceDesk",
+    category: "Retrieval and generation",
+    description:
+      "Inspect a recorded answer alongside its source offsets, then compare it with an abstention and a citation-validation failure.",
+    problem:
+      "Can a paper-scoped assistant find relevant evidence and make the source of a generated claim inspectable?",
+    role: "Built the source-only retrieval index, model and citation boundary, evaluation pipeline and local reading workspace.",
+    status:
+      "Completed local research release. Public examples were recorded in development before relevance-floor calibration.",
+    contributions: [
+      "Indexed paper text and captions using stable anchors and 256-token windows. Kept annotated answers outside the index.",
+      "Compared BM25, BGE dense retrieval, reciprocal-rank fusion and cross-encoder reranking on a supplied paper.",
+      "Pinned local Qwen generation, checked claims against exact source quotations and persisted separate trace and review records.",
+    ],
+    outcomes: [
+      "Final parent recall@5 was 60.84% for reranking and 45.68% for BM25 on 1,247 text-mappable questions out of 1,451. The 75% target was missed.",
+      "Overall answer token F1 was 0.191 across 128 requests. It was 0.069 across the 105 questions whose annotations were all answerable.",
+      "The model answered 38 of 128 requests (29.7%) and returned 17 validation failures. The matched improvement interval on 32 questions spans zero.",
+    ],
+    workflows: [
+      "Select a paper and replay its recorded response",
+      "Locate each verified quotation by source anchor and offsets",
+      "Compare answered, abstained and invalid-output examples",
+    ],
+    technologies: ["Python", "BM25", "BGE", "Qwen", "Ollama", "SQLite"],
+    safeguards: [
+      "The question and source paper are fixed in the public recordings.",
+      "Quote membership verifies provenance, while semantic support still needs human review.",
+      "Captions do not expose chart pixels or table cells.",
+    ],
+    note: "Parent recall permits partial window hits. Overall token F1 includes abstention credit. The retrieval cutoff measures a proxy for source support.",
+  }),
 ];
 
 export const researchMethods: Record<
@@ -122,6 +156,19 @@ export const researchMethods: Record<
       "Fit on hours 1–323. Calibrate on 324–339, select the policy on 340–355, and assess on 356–743.",
       "Only log amount, transaction type and earlier recipient history enter the model. Raw identifiers, balances, source fraud flags and later labels are excluded.",
       "An immutable model pin and a payload identity preserve the meaning of a retry. A conflicting retry or a request for a closed hour is rejected by the local service.",
+    ],
+  },
+  "evidence-desk": {
+    pipeline: [
+      "Supplied paper",
+      "BM25 and BGE retrieval",
+      "Fusion and reranking",
+      "Bounded Qwen and quote checks",
+    ],
+    protocol: [
+      "Index the supplied paper’s text and captions. Stable parent anchors and offsets map chunk hits to the exact passage.",
+      "The release uses a calibrated retrieval relevance floor to abstain before generation when evidence is weak. The floor calibrates a support proxy.",
+      "Generation accepts bounded context and returns structured claims. Unknown citation IDs, invalid schema and mismatched quotes are rejected before display.",
     ],
   },
 };

@@ -81,4 +81,39 @@ export const researchReviews: Record<string, ResearchReview> = {
     takeaway:
       "A close-of-hour replay across three development folds found 53 more transfer cases and 36 fewer fraud cases overall. The released transaction-time policy remains in place.",
   },
+  "evidence-desk": {
+    scope:
+      "Frozen paper-scoped assessment · 1,247 text-mappable retrieval questions; 128 generation requests",
+    measures: [
+      {
+        label: "Parent recall@5",
+        value: "60.84%",
+        detail: "Compared with 45.68% for BM25",
+      },
+      {
+        label: "Answerable-only token F1",
+        value: "0.069",
+        detail: "105 questions with all annotations answerable",
+      },
+      {
+        label: "Outputs rejected",
+        value: "17 / 128",
+        detail: "12 quote mismatches, 3 schema contradictions, 2 output limits",
+      },
+    ],
+    question: "Can selecting an exact sentence replace generation?",
+    baseline: "Recorded Qwen",
+    challenger: "Exact-sentence extractor",
+    comparison: [
+      { label: "Mean answer token F1", baseline: "0.092", challenger: "0.077" },
+      { label: "Output failures", baseline: "7", challenger: "0" },
+      {
+        label: "False answers (1 unanimously unanswerable)",
+        baseline: "0",
+        challenger: "1",
+      },
+    ],
+    takeaway:
+      "On the same 16 development questions and retrieved context, extraction avoided output failures but answered every question, including the unanswerable one. The evidence supports testing better abstention before replacing generation.",
+  },
 };
