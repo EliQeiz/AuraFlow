@@ -47,4 +47,38 @@ export const researchReviews: Record<string, ResearchReview> = {
     takeaway:
       "Across 113 issues in the calibration block, the rolling window narrowed intervals but covered two fewer complete days. Each correction used only completed days. The frozen assessment still uses the released band.",
   },
+  "mobile-money-fraud": {
+    scope: "Frozen PaySim assessment · 1,248,736 synthetic transactions",
+    measures: [
+      {
+        label: "Precision",
+        value: "94.17%",
+        detail: "759 of 806 alerts were fraud-labelled",
+      },
+      {
+        label: "Recall",
+        value: "17.86%",
+        detail: "759 of 4,250 fraud labels detected",
+      },
+      {
+        label: "Transfer recall",
+        value: "0.61%",
+        detail: "13 of 2,125 fraud-labelled transfers",
+      },
+    ],
+    question: "Does reserving a review slot help catch more transfer fraud?",
+    baseline: "Score-ranked queue",
+    challenger: "One slot reserved for transfers",
+    comparison: [
+      { label: "Investigation slots", baseline: "324", challenger: "324" },
+      { label: "Fraud labels found", baseline: "253", challenger: "217" },
+      {
+        label: "Transfer fraud labels found",
+        baseline: "33",
+        challenger: "86",
+      },
+    ],
+    takeaway:
+      "A close-of-hour replay across three development folds found 53 more transfer cases and 36 fewer fraud cases overall. The released transaction-time policy remains in place.",
+  },
 };

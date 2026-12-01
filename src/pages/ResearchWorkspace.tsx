@@ -5,6 +5,9 @@ import { SEOHead } from "../components/shared/SEOHead";
 import { researchProjects } from "../data/research/projects";
 import "../styles/research-workspace.css";
 
+const FraudWorkspace = lazy(
+  () => import("../components/research/FraudWorkspace"),
+);
 const EnergyWorkspace = lazy(
   () => import("../components/research/EnergyWorkspace"),
 );
@@ -39,6 +42,7 @@ export default function ResearchWorkspace() {
           <p>{project.description}</p>
         </header>
         <Suspense fallback={<p role="status">Loading recorded workspace…</p>}>
+          {slug === "mobile-money-fraud" && <FraudWorkspace />}
           {slug === "energy-demand" && <EnergyWorkspace />}
         </Suspense>
         <details className="rw-evidence">

@@ -1,0 +1,87 @@
+{
+  "predictionSha256": "e1301820969e1ae1cf5e50b41a8db734dc44abe4b44577c87f860d69061cac93",
+  "candidate": "lightgbm_F0_F1_2",
+  "threshold": 0.16295281232381878,
+  "records": [
+    {
+      "id": 1,
+      "hour": 356,
+      "type": "CASH_IN",
+      "score": 0.0003210388344435144,
+      "recommendation": "below_review",
+      "previous24h": 0,
+      "seenBefore": false,
+      "sourceLabel": 0
+    },
+    {
+      "id": 2,
+      "hour": 356,
+      "type": "PAYMENT",
+      "score": 0.00032103251594434255,
+      "recommendation": "below_review",
+      "previous24h": 0,
+      "seenBefore": false,
+      "sourceLabel": 0
+    },
+    {
+      "id": 3,
+      "hour": 356,
+      "type": "TRANSFER",
+      "score": 0.005290527103860207,
+      "recommendation": "below_review",
+      "previous24h": 0,
+      "seenBefore": false,
+      "sourceLabel": 1
+    },
+    {
+      "id": 4,
+      "hour": 356,
+      "type": "CASH_OUT",
+      "score": 0.00033110371097571403,
+      "recommendation": "below_review",
+      "previous24h": 1,
+      "seenBefore": true,
+      "sourceLabel": 1
+    },
+    {
+      "id": 5,
+      "hour": 356,
+      "type": "CASH_OUT",
+      "score": 0.9999999999999194,
+      "recommendation": "hold_recommendation",
+      "previous24h": 1,
+      "seenBefore": true,
+      "sourceLabel": 1
+    },
+    {
+      "id": 6,
+      "hour": 357,
+      "type": "CASH_OUT",
+      "score": 0.9999999999888869,
+      "recommendation": "hold_recommendation",
+      "previous24h": 1,
+      "seenBefore": true,
+      "sourceLabel": 1
+    },
+    {
+      "id": 7,
+      "hour": 370,
+      "type": "CASH_OUT",
+      "score": 0.9999999999550022,
+      "recommendation": "hold_recommendation",
+      "previous24h": 1,
+      "seenBefore": true,
+      "sourceLabel": 0
+    },
+    {
+      "id": 8,
+      "hour": 371,
+      "type": "TRANSFER",
+      "score": 0.16295281232381878,
+      "recommendation": "hold_recommendation",
+      "previous24h": 0,
+      "seenBefore": false,
+      "sourceLabel": 0
+    }
+  ]
+}
