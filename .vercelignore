@@ -7,6 +7,7 @@ test-results/
 playwright-report/
 dist/
 dist-ssr/
+public/showcases/
 Ad/
 Crestview/
 Edma 1/
@@ -21,3 +22,5 @@ Screen Recording *.mp4
 Screen Recording*.mp4
 TAS/
 Clips/
+portfolio-handoff.zip
+private-imports/

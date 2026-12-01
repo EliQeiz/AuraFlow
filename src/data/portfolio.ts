@@ -61,7 +61,8 @@ export interface PortfolioProject {
   category: string;
   description: string;
   media: ShowcaseSlide[];
-  key: ProductKey;
+  key?: ProductKey;
+  workspace?: string;
   group: "software" | "website" | "research";
   launchLabel: string;
   fallbackLabel?: string;

@@ -90,10 +90,10 @@ try {
       .getAttribute("href"),
     "/media/portfolio/Elisha-Afari-Resume.pdf",
   );
-  await page.getByRole("button", { name: "Web applications" }).click();
-  await page.getByRole("heading", { name: "Web applications" }).waitFor();
-  await page.getByRole("link", { name: "All projects & designs" }).click();
-  await page.waitForURL(`${baseUrl}/work`);
+  await page.getByRole("link", { name: "Research labs", exact: true }).click();
+  await page.waitForURL(`${baseUrl}/work?category=research`);
+  await page.getByRole("link", { name: "Demand Lab", exact: true }).waitFor();
+  await page.getByRole("button", { name: "Software", exact: true }).click();
   assert.equal(
     await page
       .getByRole("link", { name: /Open school website/ })

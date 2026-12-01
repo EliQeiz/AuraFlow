@@ -6,7 +6,14 @@ import { getProductUrl } from "../../lib/productLinks";
 import { ShowcaseMedia } from "./ShowcaseMedia";
 
 export function ProductLaunch({ project }: { project: PortfolioProject }) {
-  const url = getProductUrl(project.key);
+  const url = project.key ? getProductUrl(project.key) : undefined;
+  if (project.workspace)
+    return (
+      <Link className="pf-button pf-button--outline" to={project.workspace}>
+        {project.launchLabel}
+        <ArrowRight size={17} aria-hidden="true" />
+      </Link>
+    );
   return url ? (
     <a
       className="pf-button pf-button--outline"

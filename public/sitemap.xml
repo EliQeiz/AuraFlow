@@ -2,6 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aura-flow-red.vercel.app/</loc></url>
   <url><loc>https://aura-flow-red.vercel.app/services</loc></url>
+  <url><loc>https://aura-flow-red.vercel.app/showcase</loc></url>
+  <url><loc>https://aura-flow-red.vercel.app/showcase/jollof-vibes</loc></url>
+  <url><loc>https://aura-flow-red.vercel.app/showcase/offscript</loc></url>
+  <url><loc>https://aura-flow-red.vercel.app/showcase/lincoln-hotel</loc></url>
   <url><loc>https://aura-flow-red.vercel.app/work</loc></url>
   <url><loc>https://aura-flow-red.vercel.app/work/crestview</loc></url>
   <url><loc>https://aura-flow-red.vercel.app/work/buildproof</loc></url>
@@ -9,6 +13,8 @@
   <url><loc>https://aura-flow-red.vercel.app/work/minat</loc></url>
   <url><loc>https://aura-flow-red.vercel.app/work/jollofvibes</loc></url>
   <url><loc>https://aura-flow-red.vercel.app/work/perovskite-machine-learning</loc></url>
+  <url><loc>https://aura-flow-red.vercel.app/work/energy-demand</loc></url>
+  <url><loc>https://aura-flow-red.vercel.app/work/energy-demand/workspace</loc></url>
   <url><loc>https://aura-flow-red.vercel.app/about</loc></url>
   <url><loc>https://aura-flow-red.vercel.app/contact</loc></url>
   <url><loc>https://aura-flow-red.vercel.app/afc</loc></url>

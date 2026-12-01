@@ -7,7 +7,10 @@ import { StatePanel } from "./components/ui/StatePanel";
 import { Legal } from "./pages/Legal";
 import { useAuth } from "./context/AuthContext";
 
-const Home = lazy(() => import("./pages/Home"));
+const MotionHome = lazy(() => import("./pages/MotionHome"));
+const MotionLibrary = lazy(() => import("./pages/MotionLibrary"));
+const MotionPreview = lazy(() => import("./pages/MotionPreview"));
+const MotionBrief = lazy(() => import("./pages/MotionBrief"));
 const AfcPlatform = lazy(() => import("./pages/AfcPlatform"));
 const Services = lazy(() => import("./pages/Services"));
 const Solutions = lazy(() => import("./pages/Solutions"));
@@ -40,6 +43,7 @@ const BusinessCenterWorkspace = lazy(
 const BusinessSite = lazy(() => import("./pages/BusinessSite"));
 const BusinessCenter = lazy(() => import("./pages/BusinessCenter"));
 const Labs = lazy(() => import("./pages/Labs"));
+const ResearchWorkspace = lazy(() => import("./pages/ResearchWorkspace"));
 
 function PublicLayout() {
   const { hash, pathname, search } = useLocation();
@@ -79,23 +83,27 @@ export default function App() {
     <Suspense fallback={<StatePanel loading />}>
       <Routes>
         <Route path="/afc/*" element={<AfcPlatform />} />
+        <Route
+          path="/"
+          element={
+            import.meta.env.VITE_APP_ONLY === "true" ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              <MotionHome />
+            )
+          }
+        />
+        <Route path="/showcase" element={<MotionLibrary />} />
+        <Route path="/showcase/:slug" element={<MotionPreview />} />
+        <Route path="/start-project" element={<MotionBrief />} />
         <Route element={<PublicLayout />}>
-          <Route
-            path="/"
-            element={
-              import.meta.env.VITE_APP_ONLY === "true" ? (
-                <Navigate to="/dashboard" replace />
-              ) : (
-                <Home />
-              )
-            }
-          />
           <Route path="/services" element={<Services />} />
           <Route path="/solutions" element={<Solutions />} />
           <Route path="/labs" element={<Labs />} />
           <Route path="/labs/:slug" element={<Labs />} />
           <Route path="/work" element={<Labs />} />
           <Route path="/work/:slug" element={<Labs />} />
+          <Route path="/work/:slug/workspace" element={<ResearchWorkspace />} />
           <Route path="/business-center" element={<BusinessCenter />} />
           <Route path="/solutions/:slug" element={<SolutionDetail />} />
           <Route path="/templates" element={<Templates />} />

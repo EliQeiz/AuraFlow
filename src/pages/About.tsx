@@ -87,8 +87,8 @@ export default function About() {
           </p>
           <p>
             My technical foundation is a BSc in Materials Engineering from
-            KNUST. I now work as a Research and Teaching Assistant while
-            developing software, data and scientific-computing systems,
+            KNUST, where I served as a Research and Teaching Assistant through
+            October 2026. I develop software, data and scientific-computing systems,
             including a hybrid machine-learning and SCAPS-1D workflow for
             perovskite solar-cell research.
           </p>

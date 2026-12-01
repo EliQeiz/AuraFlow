@@ -8,11 +8,15 @@ import {
 import { ShowcaseMedia } from "../components/portfolio/ShowcaseMedia";
 import { PublicPageHero } from "../components/portfolio/PublicPageHero";
 import { ScrollReveal } from "../components/portfolio/ScrollReveal";
+import { ResearchResults } from "../components/research/ResearchResults";
 import {
   industrialDesigns,
   portfolioProjects,
   websiteDesigns,
 } from "../data/portfolio";
+import { researchMethods, researchProjects } from "../data/research/projects";
+
+const projectsForWork = [...researchProjects, ...portfolioProjects];
 
 const aliases: Record<string, string> = {
   "cloud-erp": "crestview",
@@ -28,7 +32,8 @@ export default function Labs() {
     return <Navigate to="/work?category=designs#industrial" replace />;
   if (slug === "fieldsync-mobile")
     return <Navigate to="/services#mobile" replace />;
-  const project = portfolioProjects.find((item) => item.slug === slug);
+  const project = projectsForWork.find((item) => item.slug === slug);
+  const method = project && researchMethods[project.slug];
   if (slug && !project)
     return (
       <main className="pf-page pf-container pf-section">
@@ -50,23 +55,32 @@ export default function Labs() {
         <PublicPageHero
           eyebrow={project.category}
           image={
-            project.key === "perovskite"
-              ? "/media/portfolio/perovskite-ml.webp"
-              : ["crestview", "buildproof"].includes(project.key)
-                ? "/media/portfolio/hero-operations-v2.webp"
-                : "/media/portfolio/hero-hospitality-v2.webp"
+            project.workspace
+              ? project.media[0]?.src
+              : project.key === "perovskite"
+                ? "/media/portfolio/perovskite-ml.webp"
+                : project.key === "crestview" || project.key === "buildproof"
+                  ? "/media/portfolio/hero-operations-v2.webp"
+                  : "/media/portfolio/hero-hospitality-v2.webp"
           }
           title={
             <>
-              {project.title}. <em>Built around real use.</em>
+              {project.title}
+              {!project.workspace && (
+                <>
+                  . <em>Built around real use.</em>
+                </>
+              )}
             </>
           }
           summary={project.description}
           links={[
             { href: "#overview", label: "Overview" },
+            ...(method ? [{ href: "#benchmark", label: "Benchmark" }] : []),
             { href: "#walkthrough", label: "Walkthrough" },
             { href: "#contributions", label: "Contributions" },
             { href: "#outcomes", label: "Outcomes" },
+            ...(method ? [{ href: "#methodology", label: "Methodology" }] : []),
             { href: "#workflows", label: "Workflows" },
             { href: "#safeguards", label: "Safeguards" },
           ]}
@@ -93,6 +107,7 @@ export default function Labs() {
               </p>
             </div>
           </section>
+          {method && <ResearchResults slug={project.slug} />}
           <ScrollReveal className="pf-case-media">
             <div id="walkthrough">
               <ShowcaseMedia
@@ -128,6 +143,24 @@ export default function Labs() {
               </ul>
             </article>
           </section>
+          {method && (
+            <section className="pf-case-method" id="methodology">
+              <h2>Data and decision flow</h2>
+              <ol>
+                {method.pipeline.map((step, index) => (
+                  <li key={step}>
+                    {step}
+                    {index < method.pipeline.length - 1 && (
+                      <ArrowRight size={16} aria-hidden="true" />
+                    )}
+                  </li>
+                ))}
+              </ol>
+              {method.protocol.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </section>
+          )}
           <section className="pf-case-grid" id="workflows">
             <div>
               <p className="pf-kicker">Key workflows</p>
@@ -187,18 +220,18 @@ export default function Labs() {
   )
     ? params.get("category")
     : "all";
-  const projects = portfolioProjects.filter((item) =>
+  const projects = projectsForWork.filter((item) =>
     filter === "all"
       ? true
       : filter === "designs"
         ? false
-        : item.group === filter,
+        : item.group === (filter === "websites" ? "website" : filter),
   );
   return (
     <main className="pf-page">
       <SEOHead
         title="Our work | AuraFlow"
-        description="Explore real AuraFlow software recordings, restaurant websites and visual studies for hospitality, healthcare and industrial dashboards."
+        description="Explore research workspaces, AuraFlow software recordings, restaurant websites and visual design studies."
         path="/work"
       />
       <PublicPageHero
@@ -209,7 +242,7 @@ export default function Labs() {
             Proof in the details. <em>Work in context.</em>
           </>
         }
-        summary="Explore real product recordings, public websites and clearly labelled design studies—then open the work on its own platform where available."
+        summary="Open research workspaces, watch original product recordings and explore public websites and design studies."
         links={[
           { href: "#portfolio", label: "Projects" },
           { href: "#web-designs", label: "Website studies" },

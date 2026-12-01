@@ -17,6 +17,7 @@ artifacts/afc-machine-learning-overview/
 Screen Recording*.mp4
 dist
 dist-ssr
+public/showcases/
 .vercel/
 *.local
 Ad/
@@ -40,3 +41,5 @@ firebase-adminsdk*.json
 *.sw?
 .vercel
 supabase/.temp/
+portfolio-handoff.zip
+private-imports/

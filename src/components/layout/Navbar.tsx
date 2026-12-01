@@ -7,6 +7,7 @@ import { ButtonLink } from "../ui/Button";
 
 const links = [
   ["Home", "/"],
+  ["Designs", "/showcase"],
   ["Services", "/services"],
   ["Our work", "/work"],
   ["AFC", "/afc"],
